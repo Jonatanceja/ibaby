@@ -1,1 +1,62 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@theme {
+  --color-midnight-50: #f4f6fc;
+  --color-midnight-100: #eef1f8;
+  --color-midnight-200: #dce2f1;
+  --color-midnight-300: #bdc9e6;
+  --color-midnight-400: #7c92ce;
+  --color-midnight-500: #1f274b;
+  --color-midnight-600: #1a213f;
+  --color-midnight-700: #141a31;
+  --color-midnight-800: #101426;
+  --color-midnight-900: #0b0d19;
+  --color-midnight-950: #05060c;
+}
+
+@import './base.css' layer(components);
+@import './navigation.css' layer(components);
+@import './documentation.css' layer(components);
+
+@layer base {
+  :root {
+    --font-sans: 'Nunito Sans', sans-serif;
+    --font-mono: monospace;
+    
+  }
+
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@layer utilities {
+  .transition {
+    transition: all 0.5s ease-out;
+  }
+  .transition-fast {
+    transition: all 0.2s ease-out;
+  }
+}
+
+/* Syntax Highlight by Prism */
+/* https://prismjs.com/ */
+
+/* You can customize the theme of the Prism syntax highlighter below. Adjust colors, backgrounds, and styles as needed for your site. */
+
+:not(pre) > code[class*="language-"],
+pre[class*="language-"] {
+  background: #e5e7eb;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  background: transparent;
+}
